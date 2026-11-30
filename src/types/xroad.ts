@@ -59,6 +59,27 @@ export interface XRoadPortInfo {
   purpose: LocalizedText;
 }
 
+export type SubComponentTier = 'core' | 'addon' | 'external';
+
+export interface XRoadSubComponent {
+  id: string;
+  name: LocalizedText;
+  processName: string;
+  tier: SubComponentTier;
+  interfaces: string[];
+  protocols: string[];
+  summary: LocalizedText;
+  source: string;
+}
+
+export interface XRoadInternalLink {
+  id: string;
+  fromSubId: string;
+  toSubId: string;
+  protocol: string;
+  label: LocalizedText;
+}
+
 export interface XRoadNode {
   id: string;
   code: string;
@@ -86,6 +107,8 @@ export interface XRoadNode {
   parentId?: string;
   officialDocUrl?: string;
   source?: string;
+  subComponents?: XRoadSubComponent[];
+  internalLinks?: XRoadInternalLink[];
 }
 
 export type ConnectionKind =

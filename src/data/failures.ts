@@ -830,4 +830,165 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
       },
     ],
   },
+  {
+    id: 'fail-signer-token-locked',
+    code: 'INC-06',
+    severity: 'critical',
+    title: {
+      en: 'Signer Token Locked After Reboot (CKR_USER_NOT_LOGGED_IN)',
+      fr: 'Jeton Signer verrouillé après redémarrage (CKR_USER_NOT_LOGGED_IN)',
+    },
+    symptom: {
+      en: 'Right after a planned Ubuntu OS security patch reboot, Client Security Server rejects every outgoing call even though all certificates are valid and OCSP is GOOD.',
+      fr: 'Juste après un redémarrage planifié pour mise à jour Ubuntu, le Security Server Client rejette tout appel sortant alors que tous les certificats sont valides et OCSP est GOOD.',
+    },
+    errorCode: 'Signer.CannotSign (CKR_USER_NOT_LOGGED_IN)',
+    faultyNodeIds: ['client-ss'],
+    brokenConnectionId: 'conn-is-client',
+    simulatedLogs: [
+      {
+        timestamp: '22:41:02.011',
+        source: 'client-ss/signer.log',
+        level: 'INFO',
+        message: 'xroad-signer started after system reboot; detected token softToken-0 (status: INACTIVE)',
+      },
+      {
+        timestamp: '22:41:14.322',
+        source: 'client-ss/signer.log',
+        level: 'ERROR',
+        message: 'PKCS#11 C_Sign failed: CKR_USER_NOT_LOGGED_IN — Token PIN has not been entered (xroad-autologin not installed)',
+      },
+      {
+        timestamp: '22:41:14.326',
+        source: 'client-ss/proxy.log',
+        level: 'ERROR',
+        message: 'Fault returned: Signer.CannotSign — Unable to sign outgoing message for member 10000001',
+      },
+    ],
+    snapshot: {
+      kind: 'certificate',
+      title: 'xroad-signer Cryptographic Token (softToken-0 / HSM)',
+      statusBroken: 'LOGGED OUT (LOCKED)',
+      statusFixed: 'ACTIVE (LOGGED IN)',
+      fields: [
+        { label: 'Process', valueBroken: 'xroad-signer (running)', valueFixed: 'xroad-signer (running)' },
+        { label: 'Token State', valueBroken: 'INACTIVE — CKR_USER_NOT_LOGGED_IN', valueFixed: 'ACTIVE — Unlocked via PIN' },
+        { label: 'Certificates', valueBroken: 'AUTH & SIGN valid (keys inaccessible)', valueFixed: 'AUTH & SIGN active' },
+        { label: 'Autologin Addon', valueBroken: 'Not configured', valueFixed: 'PIN entered (or Autologin configured)' },
+      ],
+    },
+    hints: {
+      en: [
+        'Inspect client-ss/signer.log: look for the PKCS#11 error code CKR_USER_NOT_LOGGED_IN.',
+        'After a Security Server reboot without the Autologin addon, the software token (or HSM session) stays locked until an administrator enters the PIN.',
+      ],
+      fr: [
+        'Consultez client-ss/signer.log : repérez le code d’erreur PKCS#11 CKR_USER_NOT_LOGGED_IN.',
+        'Après un redémarrage sans l’addon Autologin, le soft-token (ou la session HSM) reste verrouillé tant qu’un administrateur n’a pas saisi le PIN.',
+      ],
+    },
+    diagnosisOptions: [
+      {
+        id: 'a',
+        text: {
+          en: 'The Central Server deleted the member during the reboot',
+          fr: 'Le Central Server a supprimé le membre durant le redémarrage',
+        },
+      },
+      {
+        id: 'b',
+        text: {
+          en: 'The Provider Security Server revoked the subsystem ACL',
+          fr: 'Le Security Server Fournisseur a révoqué l’ACL du sous-système',
+        },
+      },
+      {
+        id: 'c',
+        text: {
+          en: 'xroad-signer’s cryptographic token is logged out after reboot (PIN required / no Autologin)',
+          fr: 'Le jeton cryptographique de xroad-signer est verrouillé après redémarrage (PIN requis / sans Autologin)',
+        },
+      },
+      {
+        id: 'd',
+        text: {
+          en: 'The TSA server rejected an expired RFC 3161 batch',
+          fr: 'Le serveur TSA a rejeté un lot RFC 3161 expiré',
+        },
+      },
+    ],
+    correctDiagnosisId: 'c',
+    rootCauseExplanation: {
+      en: 'By design, xroad-signer keeps private keys locked inside the software keystore or PKCS#11 HSM after every restart. Unless the optional xroad-autologin addon is configured, an administrator must unlock the token in Admin UI (Keys and Certificates) with its PIN.',
+      fr: 'Par sécurité, xroad-signer garde les clés privées verrouillées dans le keystore ou le HSM PKCS#11 après chaque redémarrage. Sans l’addon optionnel xroad-autologin, l’administrateur doit déverrouiller le jeton dans l’Admin UI avec son PIN.',
+    },
+    remediation: {
+      buttonLabel: {
+        en: 'Enter Token PIN in Admin UI (Unlock xroad-signer)',
+        fr: 'Saisir le PIN du jeton dans l’Admin UI (Déverrouiller xroad-signer)',
+      },
+      actionSummary: {
+        en: 'Token softToken-0 unlocked in Keys and Certificates; xroad-signer resumed signing immediately.',
+        fr: 'Jeton softToken-0 déverrouillé dans Keys and Certificates ; xroad-signer a repris la signature immédiatement.',
+      },
+      verificationLog:
+        '22:43:05.102 [INFO] client-ss/signer.log — Token softToken-0 logged in (status: ACTIVE). Signing & mTLS restored.',
+    },
+    brokenHops: [
+      {
+        id: 'inc6-b1',
+        fromNodeId: 'consumer-is',
+        toNodeId: 'client-ss',
+        connectionId: 'conn-is-client',
+        label: {
+          en: 'Client Proxy receives REST call → asks xroad-signer to sign → CKR_USER_NOT_LOGGED_IN!',
+          fr: 'Client Proxy reçoit l’appel → demande signature à xroad-signer → CKR_USER_NOT_LOGGED_IN !',
+        },
+        packetLabel: 'ERR: Token Locked',
+        status: 'denied',
+        latencyMs: 4,
+      },
+      {
+        id: 'inc6-b2',
+        fromNodeId: 'client-ss',
+        toNodeId: 'consumer-is',
+        connectionId: 'conn-is-client',
+        label: {
+          en: 'Signer.CannotSign returned before mTLS tunnel is even opened',
+          fr: 'Signer.CannotSign retourné avant même l’ouverture du tunnel mTLS',
+        },
+        packetLabel: 'Signer.CannotSign',
+        status: 'denied',
+        latencyMs: 3,
+      },
+    ],
+    recoveredHops: [
+      {
+        id: 'inc6-r1',
+        fromNodeId: 'consumer-is',
+        toNodeId: 'client-ss',
+        connectionId: 'conn-is-client',
+        label: {
+          en: 'Unlocked xroad-signer signs request cleanly',
+          fr: 'xroad-signer déverrouillé signe la requête',
+        },
+        packetLabel: 'Token ACTIVE',
+        status: 'ok',
+        latencyMs: 6,
+      },
+      {
+        id: 'inc6-r2',
+        fromNodeId: 'client-ss',
+        toNodeId: 'provider-ss',
+        connectionId: 'conn-mtls-main',
+        label: {
+          en: 'mTLS 5500 exchange restored end-to-end!',
+          fr: 'Échange mTLS 5500 rétabli de bout en bout !',
+        },
+        packetLabel: '200 OK',
+        status: 'ok',
+        latencyMs: 22,
+      },
+    ],
+  },
 ];

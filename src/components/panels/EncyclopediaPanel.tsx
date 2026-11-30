@@ -4,6 +4,7 @@ import {
   BookOpen,
   Cpu,
   Shield,
+  Layers,
   CheckCircle2,
   Lightbulb,
   ExternalLink,
@@ -13,8 +14,9 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useGalaxyStore } from '@/store/useGalaxyStore';
 import { getMergedTopology, useBuilderStore } from '@/store/useBuilderStore';
+import { SecurityServerXRay } from './SecurityServerXRay';
 
-type TabKey = 'overview' | 'technical' | 'security';
+type TabKey = 'overview' | 'technical' | 'security' | 'xray';
 
 export function EncyclopediaPanel() {
   const { t } = useTranslation();
@@ -102,33 +104,53 @@ export function EncyclopediaPanel() {
       </div>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 border-b border-space-border/80 bg-space-black/40 p-1 gap-1">
+      <div
+        className={`grid ${
+          node.subComponents?.length ? 'grid-cols-4' : 'grid-cols-3'
+        } border-b border-space-border/80 bg-space-black/40 p-1 gap-1`}
+      >
         {(
           [
             { key: 'overview', icon: BookOpen },
             { key: 'technical', icon: Cpu },
             { key: 'security', icon: Shield },
+            ...(node.subComponents?.length
+              ? [{ key: 'xray' as const, icon: Layers }]
+              : []),
           ] as const
-        ).map(({ key, icon: Icon }) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setTab(key)}
-            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              tab === key
-                ? 'bg-xroad-blue/25 text-xroad-cyan border border-xroad-cyan/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Icon className="w-3.5 h-3.5" />
-            <span>{t(`encyclopedia.${key}`)}</span>
-          </button>
-        ))}
+        ).map(({ key, icon: Icon }) => {
+          const activeTab =
+            tab === 'xray' && !node.subComponents?.length ? 'overview' : tab;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTab(key)}
+              className={`flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-colors ${
+                activeTab === key
+                  ? key === 'xray'
+                    ? 'bg-xroad-purple/25 text-purple-200 border border-xroad-purple/60'
+                    : 'bg-xroad-blue/25 text-xroad-cyan border border-xroad-cyan/40'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{t(`encyclopedia.${key}`)}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
-        {tab === 'overview' && (
+        {tab === 'xray' && node.subComponents && node.subComponents.length > 0 && (
+          <SecurityServerXRay
+            subComponents={node.subComponents}
+            internalLinks={node.internalLinks ?? []}
+          />
+        )}
+
+        {(tab === 'overview' || (tab === 'xray' && !node.subComponents?.length)) && (
           <>
             <p className="text-sm text-slate-200 leading-relaxed">{node.summary[language]}</p>
 

@@ -111,15 +111,15 @@ flowchart LR
 **Objectif** : refléter l'architecture interne officielle (diagrammes fournis) pour la préparation à la certification.
 
 **Tâches**
-- [ ] Étendre le modèle de données : `subComponents[]` sur un nœud (id, processus système, rôle, cœur/addon/externe, interfaces A/B/C/S/O/E/F), validé par Zod.
-- [ ] Modéliser les composants et processus officiels issus des diagrammes (`arc-ss_security_server_component_diagram.png` et `arc-ss_security_server_process_diagram.png`) :
+- [x] Étendre le modèle de données : `subComponents[]` et `internalLinks[]` sur un nœud (id, processus système, rôle, cœur/addon/externe, interfaces A/B/C/S/O/E/F), validé par Zod.
+- [x] Modéliser les composants et processus officiels issus des diagrammes (`arc-ss_security_server_component_diagram.png` et `arc-ss_security_server_process_diagram.png`) dans `src/data/securityServerInternals.ts` :
   - **Cœur** : `xroad-proxy` (*Client Proxy* + *Server Proxy*), `xroad-proxy-ui-api` (*Admin Console* + *Management REST API*), `xroad-signer` (*keystore* / *keyconf*), `xroad-confclient` (*Configuration Client*), `postgresql` (bases `serverconf`, `messagelog`, `op-monitor`).
-  - **Addons** : `xroad-addon-messagelog` (optionnel — conditionne l'appel TSA), *Metadata Services*, `xroad-opmonitor` (*Operational Monitoring*), `xroad-monitor` (*Environmental Monitoring* / `sensordata`).
+  - **Addons** : `xroad-addon-messagelog` (optionnel — conditionne l'appel TSA), *Metadata Services*, `xroad-opmonitor` (*Operational Monitoring*), `xroad-monitor` (*Environmental Monitoring* / `sensordata`), `xroad-autologin`.
   - **Externes** : **ACME (RFC 8555)**, **SSCD/HSM**.
-- [ ] Nouvelle vue « Radiographie » : zoom 3D ou panneau 2D dédié sur le Security Server sélectionné, avec interfaces (A/B/C/S/O/E/F, ports, protocoles) et flux internes.
-- [ ] Mettre à jour les flux : la vérification OCSP est faite par le *Signer* ; l'horodatage vient du *Message Log* ; distinguer *Client Proxy* et *Server Proxy* dans REST/SOAP.
-- [ ] Ajouter les protocoles manquants : *Service Metadata Protocol*, *Download Signed Document*, *Management Services Protocol*.
-- [ ] Ajouter 8 à 10 questions de quiz sur ces composants, et 1 scénario de panne (ex. échec ACME ou HSM indisponible) si C1 le confirme dans le Handbook.
+- [x] Nouvelle vue « Radiographie » à la demande (`SecurityServerXRay.tsx`) dans `EncyclopediaPanel` sur les Security Servers, avec filtres Cœur/Addons/Externes, interfaces (A/B/C/S/O/E/F), protocoles et interactions internes cliquables.
+- [x] Mettre à jour les flux (`src/data/flows.ts`) : `xroad-signer` pour OCSP & signature, `xroad-addon-messagelog` pour l'horodatage TSA, distinction *Client Proxy* / *Server Proxy* et `xroad-confclient`.
+- [x] Ajouter les protocoles manquants : *Service Metadata Protocol*, *Download Signed Document*, *Management Services Protocol*, *ACME (RFC 8555)*, *JMX (E/F)*.
+- [x] Questions de quiz sur ces composants (ajoutées en C1 → 48 questions) + nouveau scénario de panne `INC-06` (*Jeton Signer verrouillé / `CKR_USER_NOT_LOGGED_IN`*) validé par tests (`src/test/securityServerInternals.test.ts`).
 
 **Critères d'acceptation**
 - Chaque composant interne est cliquable et a une fiche EN/FR avec source.

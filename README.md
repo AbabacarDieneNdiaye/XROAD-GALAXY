@@ -37,7 +37,7 @@ X-Road Galaxy transforms X-Road learning into an **immersive 3D experience** des
 | **V1** | **⚡ Message Flow Simulator** | Animated step-by-step **REST `/r1`**, **SOAP 4.0**, and **Global Configuration Sync** flows with Play/Pause, speed control (`0.5x`–`2x`), Follow Cam, and HTTP/XML header previews. |
 | **V1** | **🎓 Certification Quiz Mode** | 48 balanced & sourced bilingual questions (shuffled options) across Architecture, Security & PKI, Flows, and Administration — **Practice Mode** (instant explanation + jump to 3D node) & timed **Mock Exam** (persisted in `localStorage`). |
 | **V2** | **🧪 Interactive Request Lab** | Build custom REST/SOAP calls, toggle live Provider Security Server **ACL rules**, inspect exact requests/responses (`200 OK` vs `403 AccessDenied`), and watch unauthorized calls blocked in 3D before reaching the backend. |
-| **V2** | **🚨 Failure & Troubleshooting Lab** | 5 real-world X-Road incidents (*Expired AUTH Cert*, *OCSP Revoked SIGN*, *Missing Provider ACL*, *Expired Global Config*, *Unreachable TSA*) with **Diagnostic Challenge** mode, simulated system logs, progressive hints, Alert Red 3D fault traces, and live remediation replay. |
+| **V2** | **🚨 Failure & Troubleshooting Lab** | 6 real-world X-Road incidents (*Expired AUTH Cert*, *OCSP Revoked SIGN*, *Missing Provider ACL*, *Expired Global Config*, *Unreachable TSA*, *Locked Signer Token*) with **Diagnostic Challenge** mode, simulated system logs, progressive hints, Alert Red 3D fault traces, and live remediation replay. |
 | **V3** | **🧱 Ecosystem Builder & Federation** | Add/remove custom Security Servers, Members & Subsystems directly in 3D, toggle cross-border **`FI-NORDIC` Federation**, and import/export Zod-validated JSON topologies. |
 | **V3** | **📊 Real-Time Monitoring Center** | Continuous 3D traffic streams (`InstancedMesh`) proportional to live *Operational Monitoring* (`req/sec`, `p95`, error rate) and *Environmental Monitoring* (CPU/RAM/MessageLog health), with live fault injection correlated to 3D nodes. |
 | **V3** | **🏛️ Governance & Learning Paths** | Simulate Central Operator workflows (*Member Onboarding*, *Zero-Downtime CA Rotation*, *Cross-Border Federation*) and track progress across **Developer**, **Administrator**, and **Architect** tracks. |
@@ -117,7 +117,7 @@ npm run dev
 ```bash
 npm run typecheck   # Strict TypeScript check (tsc --noEmit)
 npm run lint        # ESLint across src/
-npm test            # Vitest suite (30 tests: Zod schemas, anti-bias, stores & UI)
+npm test            # Vitest suite (32 tests: Zod schemas, anti-bias, X-Ray, stores & UI)
 npm run build       # Production build (tsc -b && vite build)
 npm run preview     # Preview production bundle locally
 ```

@@ -50,12 +50,12 @@ export const FLOW_SCENARIOS: FlowScenario[] = [
           fr: '2. Résolution Global Configuration & preuve OCSP',
         },
         description: {
-          en: 'The Client Security Server checks its cached Global Configuration to locate the Provider Security Server endpoint and verifies it has a fresh OCSP response for its SIGN certificate.',
-          fr: 'Le Security Server Client consulte sa Global Configuration en cache pour localiser le Security Server Fournisseur et vérifie qu’il dispose d’une réponse OCSP fraîche pour son certificat SIGN.',
+          en: 'The Client Proxy reads the verified Global Configuration synced by xroad-confclient to locate the Provider Server Proxy, while xroad-signer provides a fresh cached OCSP proof for the Member SIGN certificate.',
+          fr: 'Le Client Proxy lit la Global Configuration vérifiée par xroad-confclient pour localiser le Server Proxy fournisseur, tandis que xroad-signer fournit une preuve OCSP fraîche pour le certificat SIGN du Membre.',
         },
         technicalDetail: {
-          en: 'OCSP responses are cached and refreshed proactively so live requests do not block waiting on the CA/OCSP Responder.',
-          fr: 'Les réponses OCSP sont mises en cache et rafraîchies proactivement afin de ne pas ralentir les requêtes temps réel.',
+          en: 'xroad-signer refreshes OCSP responses proactively in the background so live requests through xroad-proxy do not block waiting on the OCSP Responder.',
+          fr: 'xroad-signer rafraîchit les réponses OCSP proactivement en arrière-plan afin que les requêtes dans xroad-proxy ne bloquent pas.',
         },
         fromNodeId: 'client-ss',
         toNodeId: 'trust-ocsp',
@@ -73,8 +73,8 @@ export const FLOW_SCENARIOS: FlowScenario[] = [
           fr: '3. Signature du message & envoi sur tunnel mTLS',
         },
         description: {
-          en: 'The Client Security Server signs the request with the Member SIGN key, records it in its Message Log, and sends it over a mutually authenticated TLS (mTLS) tunnel on port 5500.',
-          fr: 'Le Security Server Client signe la requête avec la clé SIGN du Membre, l’enregistre dans son Message Log et la transmet sur un tunnel TLS mutuel (mTLS) sur le port 5500.',
+          en: 'xroad-signer signs the request using the Member SIGN key (soft keystore or SSCD/HSM), xroad-addon-messagelog logs it to PostgreSQL, and Client Proxy sends it over mTLS (port 5500) to the Provider Server Proxy.',
+          fr: 'xroad-signer signe la requête avec la clé SIGN du Membre (keystore ou SSCD/HSM), xroad-addon-messagelog la journalise dans PostgreSQL, et Client Proxy l’envoie via mTLS (port 5500) au Server Proxy fournisseur.',
         },
         technicalDetail: {
           en: 'Both Security Servers authenticate each other using their AUTH certificates during the mTLS handshake. Integrity + confidentiality are guaranteed in transit.',
@@ -97,8 +97,8 @@ export const FLOW_SCENARIOS: FlowScenario[] = [
           fr: '4. Vérification de signature & contrôle ACL',
         },
         description: {
-          en: 'The Provider Security Server validates the client signature and OCSP proof against Global Configuration, then checks whether subsystem CITIZEN-PORTAL has ACL rights to call /citizens/{id}.',
-          fr: 'Le Security Server Fournisseur valide la signature et la preuve OCSP du client via la Global Configuration, puis vérifie si le sous-système CITIZEN-PORTAL détient l’ACL pour /citizens/{id}.',
+          en: 'The Provider Server Proxy (xroad-proxy) validates the client signature and OCSP proof, then checks PostgreSQL serverconf ACL rights to confirm subsystem CITIZEN-PORTAL may call /citizens/{id}.',
+          fr: 'Le Server Proxy fournisseur (xroad-proxy) valide la signature et la preuve OCSP, puis contrôle les droits ACL dans la base PostgreSQL serverconf pour confirmer que CITIZEN-PORTAL est autorisé.',
         },
         technicalDetail: {
           en: 'Unauthorized subsystems are rejected immediately at the Security Server perimeter with an X-Road access denied fault before ever reaching the backend.',
@@ -190,8 +190,8 @@ export const FLOW_SCENARIOS: FlowScenario[] = [
           fr: '8. Horodatage asynchrone par la TSA',
         },
         description: {
-          en: 'In the background, both Security Servers send Merkle-tree hashes of their Message Log batches to the Time-Stamping Authority (TSA) to obtain RFC 3161 time-stamps for long-term non-repudiation.',
-          fr: 'En arrière-plan, les deux Security Servers envoient les empreintes (arbre de Merkle) de leurs lots du Message Log à la TSA pour obtenir des jetons RFC 3161 garantissant la non-répudiation à long terme.',
+          en: 'If the optional xroad-addon-messagelog is installed, both Security Servers asynchronously send Merkle-tree hashes of their Message Log batches to the TSA (RFC 3161) for long-term non-repudiation.',
+          fr: 'Si l’addon optionnel xroad-addon-messagelog est installé, les deux Security Servers envoient de façon asynchrone les empreintes (arbre de Merkle) à la TSA (RFC 3161) pour la non-répudiation à long terme.',
         },
         technicalDetail: {
           en: 'Batch time-stamping proves the messages existed before any certificate expiration or revocation — without adding latency to the live API call.',

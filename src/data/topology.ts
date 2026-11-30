@@ -1,4 +1,8 @@
 import type { XRoadConnection, XRoadNode } from '@/types/xroad';
+import {
+  SECURITY_SERVER_INTERNAL_LINKS,
+  SECURITY_SERVER_SUBCOMPONENTS,
+} from '@/data/securityServerInternals';
 
 export const XROAD_NODES: XRoadNode[] = [
   {
@@ -422,7 +426,16 @@ export const XROAD_NODES: XRoadNode[] = [
         'Journalise les messages signés dans le Message Log et les fait horodater par la TSA',
       ],
     },
-    protocols: ['X-Road Message Protocol (REST & SOAP)', 'mTLS 1.3', 'OCSP', 'TSP (RFC 3161)'],
+    protocols: [
+      'Message Protocol for REST (/r1)',
+      'Message Protocol for SOAP (4.0)',
+      'Message Transport Protocol (mTLS 1.3)',
+      'Service Metadata Protocol',
+      'Download Signed Document',
+      'ACME (RFC 8555)',
+      'OCSP (RFC 6960)',
+      'TSP (RFC 3161)',
+    ],
     ports: [
       {
         port: '5500',
@@ -509,6 +522,9 @@ export const XROAD_NODES: XRoadNode[] = [
     scale: 1.2,
     color: '#0066FF',
     accentColor: '#00C8FF',
+    source: 'NIIS Security Server Architecture & Process Diagrams',
+    subComponents: SECURITY_SERVER_SUBCOMPONENTS,
+    internalLinks: SECURITY_SERVER_INTERNAL_LINKS,
   },
   {
     id: 'provider-ss',
@@ -544,7 +560,14 @@ export const XROAD_NODES: XRoadNode[] = [
         'Signe les réponses avec la clé SIGN du fournisseur et alimente le Message Log',
       ],
     },
-    protocols: ['X-Road Message Protocol (REST & SOAP)', 'mTLS 1.3', 'OpenAPI 3 / WSDL'],
+    protocols: [
+      'Message Protocol for REST (/r1)',
+      'Message Protocol for SOAP (4.0)',
+      'Message Transport Protocol (mTLS 1.3)',
+      'Service Metadata Protocol',
+      'Operational & Environmental Monitoring (JMX E/F)',
+      'OpenAPI 3 / WSDL',
+    ],
     ports: [
       {
         port: '5500',
@@ -620,6 +643,9 @@ export const XROAD_NODES: XRoadNode[] = [
     scale: 1.2,
     color: '#0066FF',
     accentColor: '#00D26A',
+    source: 'NIIS Security Server Architecture & Process Diagrams',
+    subComponents: SECURITY_SERVER_SUBCOMPONENTS,
+    internalLinks: SECURITY_SERVER_INTERNAL_LINKS,
   },
   {
     id: 'client-member',

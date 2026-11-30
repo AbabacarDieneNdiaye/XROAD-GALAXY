@@ -31,6 +31,25 @@ export const portInfoSchema = z.object({
   purpose: localizedTextSchema,
 });
 
+export const subComponentSchema = z.object({
+  id: z.string().min(1),
+  name: localizedTextSchema,
+  processName: z.string().min(1),
+  tier: z.enum(['core', 'addon', 'external']),
+  interfaces: z.array(z.string().min(1)),
+  protocols: z.array(z.string().min(1)),
+  summary: localizedTextSchema,
+  source: z.string().min(1),
+});
+
+export const internalLinkSchema = z.object({
+  id: z.string().min(1),
+  fromSubId: z.string().min(1),
+  toSubId: z.string().min(1),
+  protocol: z.string().min(1),
+  label: localizedTextSchema,
+});
+
 export const xroadNodeSchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),
@@ -62,6 +81,8 @@ export const xroadNodeSchema = z.object({
   parentId: z.string().optional(),
   officialDocUrl: z.string().url().optional(),
   source: z.string().min(1).optional(),
+  subComponents: z.array(subComponentSchema).optional(),
+  internalLinks: z.array(internalLinkSchema).optional(),
 });
 
 export const xroadConnectionSchema = z.object({

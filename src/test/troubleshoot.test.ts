@@ -18,8 +18,8 @@ describe('Sprint 7 & 8 — Failure scenarios & Troubleshooting lab', () => {
     });
   });
 
-  it('validates all 5 failure scenarios against Zod schema and topology references', () => {
-    expect(FAILURE_SCENARIOS).toHaveLength(5);
+  it('validates all 6 failure scenarios against Zod schema and topology references', () => {
+    expect(FAILURE_SCENARIOS).toHaveLength(6);
     const connIds = new Set(XROAD_CONNECTIONS.map((c) => c.id));
     const ids = new Set<string>();
 

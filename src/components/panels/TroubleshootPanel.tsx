@@ -88,7 +88,7 @@ export function TroubleshootPanel() {
         </div>
 
         {/* Incident selector pills */}
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
           {FAILURE_SCENARIOS.map((inc) => {
             const active = inc.id === scenario.id;
             const solved = solvedIncidentIds.includes(inc.id);
