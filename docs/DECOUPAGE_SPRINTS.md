@@ -1,6 +1,7 @@
 # X-Road Galaxy — Découpage en Sprints
 
-> **Référence** : [CADRAGE_PROJET.md](./CADRAGE_PROJET.md)  
+> **Référence** : [CADRAGE_PROJET.md](./CADRAGE_PROJET.md) · **Suite (corrections)** : [SPRINTS_CORRECTION.md](./SPRINTS_CORRECTION.md)  
+> **Statut** : Releases V1, V2 et V3 implémentées (tag `v3.0.0`) — voir [SPRINTS_CORRECTION.md](./SPRINTS_CORRECTION.md) pour la stabilisation `v3.1.0`  
 > **Cadence recommandée** : Sprints de 2 semaines (sauf Sprint 0 : 1 semaine)  
 > **Approche** : Incrémentale — chaque sprint livre une version déployable sur Vercel
 
@@ -38,12 +39,12 @@
 **Objectif** : Mettre en place un socle propre, typé, déployable et prêt pour l'open-source.
 
 - **Tâches & Livrables** :
-  - [ ] Initialiser le dépôt Git, la licence (`MIT`), `README.md` et `CONTRIBUTING.md`.
-  - [ ] Initialiser le projet `Vite + React + TypeScript` avec Tailwind CSS, `Space Grotesk` et `Inter`.
-  - [ ] Configurer les design tokens de la charte (`#050A14`, `#0066FF`, `#00C8FF`, `#6A3CFF`, `#00D26A`, `#FF4B4B`).
-  - [ ] Installer et configurer `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`, `framer-motion`, `zod`, `react-i18next`.
-  - [ ] Définir les types TypeScript et schémas Zod du modèle X-Road (`Node`, `Connection`, `Certificate`, `FlowStep`, `QuizQuestion`).
-  - [ ] Mettre en place ESLint, Prettier, Vitest, GitHub Actions (lint + typecheck + test) et le déploiement continu Vercel.
+  - [x] Initialiser le dépôt Git, la licence (`MIT`), `README.md` et `CONTRIBUTING.md`.
+  - [x] Initialiser le projet `Vite + React + TypeScript` avec Tailwind CSS, `Space Grotesk` et `Inter`.
+  - [x] Configurer les design tokens de la charte (`#050A14`, `#0066FF`, `#00C8FF`, `#6A3CFF`, `#00D26A`, `#FF4B4B`).
+  - [x] Installer et configurer `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`, `framer-motion`, `zod`, `react-i18next`.
+  - [x] Définir les types TypeScript et schémas Zod du modèle X-Road (`Node`, `Connection`, `Certificate`, `FlowStep`, `QuizQuestion`).
+  - [x] Mettre en place ESLint, Prettier, Vitest, GitHub Actions (lint + typecheck + test) et le déploiement continu Vercel.
 - **Critère de sortie** : Une page « coquille vide » aux couleurs X-Road Galaxy avec un canvas R3F minimal est en ligne sur Vercel.
 
 ---
@@ -56,11 +57,11 @@
   - En tant qu'utilisateur, je peux orbiter, zoomer, cliquer sur un nœud et réinitialiser la caméra via des presets (*Global*, *Client*, *Provider*, *Trust*).
   - En tant qu'utilisateur sur machine modeste, je peux activer un mode *Performance* ou utiliser un fallback si WebGL n'est pas disponible.
 - **Tâches techniques** :
-  - [ ] Créer `topology.default.ts` avec coordonnées 3D équilibrées et connexions typées.
-  - [ ] Modéliser les composants 3D distinctifs (géométries procédurales légères, halos, code couleur sémantique).
-  - [ ] Implémenter `CameraRig.tsx` avec transitions douces vers le nœud sélectionné.
-  - [ ] Créer le HUD minimal (barre supérieure, sélecteur de vues caméra, toggle mode Performance, sélecteur de langue EN/FR).
-  - [ ] Gérer l'état de sélection/survol dans `useGalaxyStore`.
+  - [x] Créer `topology.default.ts` avec coordonnées 3D équilibrées et connexions typées.
+  - [x] Modéliser les composants 3D distinctifs (géométries procédurales légères, halos, code couleur sémantique).
+  - [x] Implémenter `CameraRig.tsx` avec transitions douces vers le nœud sélectionné.
+  - [x] Créer le HUD minimal (barre supérieure, sélecteur de vues caméra, toggle mode Performance, sélecteur de langue EN/FR).
+  - [x] Gérer l'état de sélection/survol dans `useGalaxyStore`.
 - **Critère de sortie** : Exploration 3D fluide (60 FPS) de tous les composants X-Road avec focus caméra fonctionnel.
 
 ---
@@ -72,10 +73,10 @@
   - En tant qu'apprenant, lorsque je clique sur un composant 3D, un panneau latéral m'affiche sa fiche complète (rôle, responsabilités, ports/protocoles, certificats, interactions).
   - En tant qu'utilisateur, je peux rechercher un composant ou naviguer dans la liste complète (DOM/clavier) pour focaliser la caméra dessus.
 - **Tâches techniques** :
-  - [ ] Rédiger les fiches encyclopédiques structurées (EN + FR) pour tous les composants X-Road (incluant Configuration Proxy, Message Log, REST vs SOAP).
-  - [ ] Développer le panneau `EncyclopediaPanel` animé (Framer Motion) avec onglets (*Vue d'ensemble*, *Technique/Ports*, *Relations*).
-  - [ ] Implémenter la barre de recherche rapide (`Ctrl+K` ou champ HUD) et l'index navigable au clavier (a11y).
-  - [ ] Ajouter les tests Zod validant l'exhaustivité des fiches par rapport aux nœuds de la topologie.
+  - [x] Rédiger les fiches encyclopédiques structurées (EN + FR) pour tous les composants X-Road (incluant Configuration Proxy, Message Log, REST vs SOAP).
+  - [x] Développer le panneau `EncyclopediaPanel` animé (Framer Motion) avec onglets (*Vue d'ensemble*, *Technique/Ports*, *Relations*).
+  - [x] Implémenter la barre de recherche rapide (`Ctrl+K` ou champ HUD) et l'index navigable au clavier (a11y).
+  - [x] Ajouter les tests Zod validant l'exhaustivité des fiches par rapport aux nœuds de la topologie.
 - **Critère de sortie** : Chaque composant de la galaxie possède une fiche pédagogique complète, bilingue et navigable à la souris comme au clavier.
 
 ---
@@ -87,10 +88,10 @@
   - En tant qu'apprenant, je peux basculer en *Security View* pour isoler visuellement les couches de sécurité (mTLS, signatures, chaînes CA, OCSP, TSA, ACL).
   - En tant qu'utilisateur, je peux inspecter un certificat (Auth vs Sign) pour comprendre son émetteur, sa validité et son rôle.
 - **Tâches techniques** :
-  - [ ] Implémenter les filtres de couches sécurité dans `useGalaxyStore` (toutes couches, mTLS, Trust/PKI, ACL).
-  - [ ] Ajouter les visuels 3D dédiés : tunnels mTLS chiffrés (`#00D26A`), liaisons de confiance CA/OCSP/TSA (`#6A3CFF`), badges de certificats sur les Security Servers.
-  - [ ] Créer le composant `CertificateInspector` (représentation pédagogique X.509 : Subject, Issuer, Usage Auth/Sign, Validité, Statut OCSP).
-  - [ ] Ajouter une légende interactive dans le HUD.
+  - [x] Implémenter les filtres de couches sécurité dans `useGalaxyStore` (toutes couches, mTLS, Trust/PKI, ACL).
+  - [x] Ajouter les visuels 3D dédiés : tunnels mTLS chiffrés (`#00D26A`), liaisons de confiance CA/OCSP/TSA (`#6A3CFF`), badges de certificats sur les Security Servers.
+  - [x] Créer le composant `CertificateInspector` (représentation pédagogique X.509 : Subject, Issuer, Usage Auth/Sign, Validité, Statut OCSP).
+  - [x] Ajouter une légende interactive dans le HUD.
 - **Critère de sortie** : L'utilisateur distingue clairement la différence entre certificat d'authentification (mTLS) et certificat de signature, ainsi que le rôle de la CA, d'OCSP et de la TSA.
 
 ---
@@ -102,11 +103,11 @@
   - En tant qu'apprenant, je peux lancer une simulation de flux (ex. requête REST ou SOAP) et suivre le paquet animé étape par étape de bout en bout.
   - En tant qu'utilisateur, je peux mettre en pause, avancer/reculer d'une étape, ajuster la vitesse et lire l'explication exacte de chaque opération cryptographique.
 - **Tâches techniques** :
-  - [ ] Concevoir le moteur de scénarios séquentiels (`flows/restFlow.ts`, `flows/soapFlow.ts`, `flows/globalConfigSync.ts`).
-  - [ ] Créer le rendu 3D du paquet en mouvement le long des courbes de Bézier avec effets d'état (signature, chiffrement, validation).
-  - [ ] Synchroniser optionnellement la caméra en mode *Suivi de paquet* (*Follow Cam*).
-  - [ ] Développer le panneau `FlowTimeline` (Play/Pause, Prev/Next, barre de progression, vitesse `0.5x / 1x / 2x`, détail technique de l'étape active).
-  - [ ] Tester la cohérence des scénarios (tous les nœuds/liens référencés existent).
+  - [x] Concevoir le moteur de scénarios séquentiels (`flows/restFlow.ts`, `flows/soapFlow.ts`, `flows/globalConfigSync.ts`).
+  - [x] Créer le rendu 3D du paquet en mouvement le long des courbes de Bézier avec effets d'état (signature, chiffrement, validation).
+  - [x] Synchroniser optionnellement la caméra en mode *Suivi de paquet* (*Follow Cam*).
+  - [x] Développer le panneau `FlowTimeline` (Play/Pause, Prev/Next, barre de progression, vitesse `0.5x / 1x / 2x`, détail technique de l'étape active).
+  - [x] Tester la cohérence des scénarios (tous les nœuds/liens référencés existent).
 - **Critère de sortie** : Au moins 2 à 3 flux complets (Requête REST, Requête SOAP, Synchronisation Global Config) sont jouables de manière fluide et pédagogique.
 
 ---
@@ -118,11 +119,11 @@
   - En tant que candidat à la certification, je peux passer un quiz en mode *Entraînement* (feedback immédiat + lien vers le composant 3D) ou *Examen blanc* (chronométré, score final par thème).
   - En tant qu'utilisateur, ma progression et mes meilleurs scores sont sauvegardés localement.
 - **Tâches techniques** :
-  - [ ] Rédiger et valider une banque initiale de 35 à 50 questions (Architecture, Sécurité/PKI, Flux & Protocoles, Administration) en EN et FR.
-  - [ ] Développer `useQuizStore` (persistance `localStorage`) et l'interface `QuizModal` / `QuizSummary`.
-  - [ ] Lier chaque correction de question au composant 3D correspondant (« Voir dans la galaxie »).
-  - [ ] Réaliser une passe complète d'optimisation (bundle splitting, lazy loading du quiz, FPS audit, `prefers-reduced-motion`, SEO/OpenGraph).
-  - [ ] Préparer la release `v1.0.0` (changelog, captures/GIFs dans le README, déploiement production).
+  - [x] Rédiger et valider une banque initiale de 35 à 50 questions (Architecture, Sécurité/PKI, Flux & Protocoles, Administration) en EN et FR.
+  - [x] Développer `useQuizStore` (persistance `localStorage`) et l'interface `QuizModal` / `QuizSummary`.
+  - [x] Lier chaque correction de question au composant 3D correspondant (« Voir dans la galaxie »).
+  - [x] Réaliser une passe complète d'optimisation (bundle splitting, lazy loading du quiz, FPS audit, `prefers-reduced-motion`, SEO/OpenGraph).
+  - [x] Préparer la release `v1.0.0` (changelog, captures/GIFs dans le README, déploiement production).
 - **Critère de sortie** : **Release V1.0.0 publique**, stable, documentée et testée.
 
 ---

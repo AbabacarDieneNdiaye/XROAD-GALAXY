@@ -367,13 +367,13 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
       },
       {
         timestamp: '22:14:21.012',
-        source: 'provider-ss/acl.log',
+        source: 'provider-ss/proxy.log',
         level: 'WARN',
         message: 'Checking ACL for caller EE-GALAXY/NGO/40000004/OPEN-STATS on service POPULATION-API/citizens-get',
       },
       {
         timestamp: '22:14:21.014',
-        source: 'provider-ss/acl.log',
+        source: 'provider-ss/proxy.log',
         level: 'ERROR',
         message: 'Access DENIED: Caller subsystem not present in service ACL or authorized Global Group',
       },
@@ -399,11 +399,11 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
     hints: {
       en: [
         'Notice that mTLS, signature, and OCSP all succeeded on provider-ss before the error occurred.',
-        'Where are service Access Control Lists configured in X-Road? Check provider-ss/acl.log.',
+        'Where are service Access Control Lists configured in X-Road? Check provider-ss/proxy.log.',
       ],
       fr: [
         'Notez que mTLS, signature et OCSP ont tous réussi sur provider-ss avant l’erreur.',
-        'Où les droits d’accès (ACL) des services sont-ils configurés dans X-Road ? Consultez provider-ss/acl.log.',
+        'Où les droits d’accès (ACL) des services sont-ils configurés dans X-Road ? Consultez provider-ss/proxy.log.',
       ],
     },
     diagnosisOptions: [
@@ -451,7 +451,7 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
         fr: 'Règle ACL ajoutée sur ss-provider-01 autorisant EE-GALAXY/NGO/40000004/OPEN-STATS sur citizens-get.',
       },
       verificationLog:
-        '22:16:40.118 [INFO] provider-ss/acl.log — ACL MATCH for OPEN-STATS -> forwarded to Provider IS (HTTP 200 OK).',
+        '22:16:40.118 [INFO] provider-ss/proxy.log — ACL MATCH for OPEN-STATS -> forwarded to Provider IS (HTTP 200 OK).',
     },
     brokenHops: [
       {
@@ -529,13 +529,13 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
     simulatedLogs: [
       {
         timestamp: '22:18:00.002',
-        source: 'client-ss/configuration-client.log',
+        source: 'client-ss/configuration_client.log',
         level: 'WARN',
         message: 'Failed to download Global Configuration from central-server (Connection timed out)',
       },
       {
         timestamp: '22:28:01.005',
-        source: 'client-ss/configuration-client.log',
+        source: 'client-ss/configuration_client.log',
         level: 'ERROR',
         message: 'Global Configuration expired (> 600s threshold exceeded without fresh signed bundle)',
       },
@@ -561,11 +561,11 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
     hints: {
       en: [
         'Short Central Server outages (<10 min) are tolerated thanks to caching, but what happens past 600 seconds?',
-        'Check configuration-client.log: OutdatedGlobalConf means the cached signed Global Configuration expired.',
+        'Check configuration_client.log: OutdatedGlobalConf means the cached signed Global Configuration expired.',
       ],
       fr: [
         'Une coupure courte du Central Server (<10 min) est tolérée grâce au cache, mais que se passe-t-il après 600 secondes ?',
-        'Consultez configuration-client.log : OutdatedGlobalConf indique que le cache signé de Global Configuration a expiré.',
+        'Consultez configuration_client.log : OutdatedGlobalConf indique que le cache signé de Global Configuration a expiré.',
       ],
     },
     diagnosisOptions: [
@@ -613,7 +613,7 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
         fr: 'Connectivité rétablie et Configuration Proxy ajouté en secours HA ; Global Configuration signée rafraîchie.',
       },
       verificationLog:
-        '22:30:12.008 [INFO] client-ss/configuration-client.log — Global Configuration downloaded & verified (valid for 600s). Messaging resumed.',
+        '22:30:12.008 [INFO] client-ss/configuration_client.log — Global Configuration downloaded & verified (valid for 600s). Messaging resumed.',
     },
     brokenHops: [
       {
@@ -687,19 +687,19 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
     simulatedLogs: [
       {
         timestamp: '22:32:10.100',
-        source: 'client-ss/messagelog.log',
+        source: 'client-ss/proxy.log (messagelog)',
         level: 'INFO',
         message: 'Preparing Merkle-tree batch of 142 signed message records for RFC 3161 time-stamping',
       },
       {
         timestamp: '22:32:15.104',
-        source: 'client-ss/messagelog.log',
+        source: 'client-ss/proxy.log (messagelog)',
         level: 'WARN',
         message: 'TSA endpoint https://tsa01.galaxy.trust unreachable (HTTP 503 Service Unavailable)',
       },
       {
         timestamp: '22:35:15.209',
-        source: 'client-ss/messagelog.log',
+        source: 'client-ss/proxy.log (messagelog)',
         level: 'ERROR',
         message: 'Timestamping failed repeatedly — non-repudiation audit archive paused (backlog: 840 records)',
       },
@@ -719,11 +719,11 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
     hints: {
       en: [
         'Why do live calls keep working at first? Remember which X-Road trust operation runs asynchronously in batches.',
-        'Check messagelog.log: the Time-Stamping Authority (TSA) is returning HTTP 503, delaying RFC 3161 time-stamping of Message Logs.',
+        'Check proxy.log (messagelog addon): the Time-Stamping Authority (TSA) is returning HTTP 503, delaying RFC 3161 time-stamping of Message Logs.',
       ],
       fr: [
         'Pourquoi les appels temps réel continuent-ils au début ? Rappelez-vous quelle opération de confiance s’exécute de façon asynchrone par lots.',
-        'Consultez messagelog.log : la TSA retourne HTTP 503, bloquant l’horodatage RFC 3161 des Message Logs.',
+        'Consultez proxy.log (addon messagelog) : la TSA retourne HTTP 503, bloquant l’horodatage RFC 3161 des Message Logs.',
       ],
     },
     diagnosisOptions: [
@@ -771,7 +771,7 @@ export const FAILURE_SCENARIOS: FailureScenario[] = [
         fr: 'TSA secondaire approuvée configurée sur ss-client-01 ; les 840 enregistrements en attente ont été horodatés en RFC 3161.',
       },
       verificationLog:
-        '22:38:04.512 [INFO] client-ss/messagelog.log — RFC 3161 time-stamp token received from tsa02-backup. Backlog flushed (0 pending).',
+        '22:38:04.512 [INFO] client-ss/proxy.log (messagelog) — RFC 3161 time-stamp token received from tsa02-backup. Backlog flushed (0 pending).',
     },
     brokenHops: [
       {

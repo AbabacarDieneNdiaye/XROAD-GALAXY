@@ -85,6 +85,7 @@ export interface XRoadNode {
   accentColor: string;
   parentId?: string;
   officialDocUrl?: string;
+  source?: string;
 }
 
 export type ConnectionKind =
@@ -160,6 +161,7 @@ export interface QuizQuestion {
   correctOptionId: string;
   explanation: LocalizedText;
   relatedNodeId: string;
+  source?: string;
 }
 
 export interface CallerSubsystem {

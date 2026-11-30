@@ -60,8 +60,8 @@ export const XROAD_NODES: XRoadNode[] = [
         protocol: 'HTTPS',
         direction: 'inbound',
         purpose: {
-          en: 'Management Services (automated Security Server registration requests)',
-          fr: 'Services de gestion (requêtes automatisées d’enregistrement des Security Servers)',
+          en: 'Authentication certificate registration requests from Security Servers',
+          fr: 'Requêtes d’enregistrement de certificats d’authentification depuis les Security Servers',
         },
       },
     ],

@@ -69,10 +69,10 @@ flowchart LR
 **Objectif** : publier le dépôt et obtenir une base de référence mesurée, avant toute modification de fond.
 
 **Tâches**
-- [ ] **F1** Pousser `main` et le tag `v3.0.0` sur `AbabacarDieneNdiaye/XROAD-GALAXY` (`git push -u origin main --tags`) ; vérifier que le code est visible et la CI déclenchée.
+- [x] **F1** Pousser `main` et le tag `v3.0.0` sur `AbabacarDieneNdiaye/XROAD-GALAXY` (`git push -u origin main --tags`) ; vérifier que le code est visible et la CI déclenchée (CI GitHub Actions verte : run `#46400429488`).
 - [ ] **F2** Activer Chrome `chrome://inspect/#remote-debugging`, lancer une QA visuelle complète des 9 modes (FR puis EN, 1920 px et ~1100 px) ; consigner chaque défaut dans `docs/QA_BASELINE.md` avec capture.
-- [ ] **F10** Lancer `npm audit` (avec réseau), classer chaque alerte dev/prod, corriger ou documenter ; aligner la version de Node CI (20) et locale.
-- [ ] **F11** Cocher `DECOUPAGE_SPRINTS.md`, retirer le badge `V2 · S6`, corriger le badge CI du README.
+- [x] **F10** Lancer `npm audit` (avec réseau), classer chaque alerte dev/prod, corriger ou documenter → `docs/SECURITY_AUDIT.md` + plafond 100 Ko sur l'import JSON du Builder.
+- [x] **F11** Cocher `DECOUPAGE_SPRINTS.md`, retirer le badge `V2 · S6`, corriger le badge CI du README.
 - [ ] **F12** Vérifier la licence des 6 documents NIIS ; les ranger dans `docs/reference/` avec attribution, ou les exclure via `.gitignore`.
 - [ ] Mesurer la baseline : taille des bundles, FPS (scène complète), nombre de nœuds DOM — notée dans `docs/QA_BASELINE.md`.
 
@@ -90,12 +90,12 @@ flowchart LR
 **Objectif** : un quiz qui mesure vraiment la connaissance, et un contenu vérifié face à la source officielle.
 
 **Tâches**
-- [ ] **F3** Mélanger l'ordre des options à chaque session (`useQuizStore.startQuiz`), en gardant `correctOptionId` indépendant de la position affichée.
-- [ ] **F3** Rééquilibrer les données : ajouter 12 à 16 questions dont la bonne réponse n'est pas la plus longue ni la plus « complète » ; viser ≥ 48 questions.
-- [ ] **F3** Ajouter un test qui échoue si une lettre dépasse 40 % des bonnes réponses dans les données, et un test du mélange (graine fixe).
-- [ ] **F4** Auditer les deux PDF locaux (`XRoad7_Administrator_Handbook_XCPng_XenOrchestra.pdf` et `Schemas XRoad.pdf`) et construire `docs/FACT_CHECK.md` : un tableau `affirmation → source (document & section) → statut (confirmé / corrigé / à retirer)` pour chaque port, durée, protocole, version, rôle de certificat, valeur par défaut présents dans `topology.ts`, `flows.ts`, `failures.ts` et `quiz.ts`.
-- [ ] **F4** Corriger toute affirmation non confirmée ; supprimer ce qui ne peut pas être sourcé (ex. version `7.5.1`, détails de logs simulés présentés comme réels).
-- [ ] Ajouter un champ optionnel `source` (référence documentaire) dans le schéma Zod du quiz et des fiches.
+- [x] **F3** Mélanger l'ordre des options à chaque session (`useQuizStore.startQuiz` / `prepareQuizSession`), en gardant `correctOptionId` indépendant de la position affichée (`A / B / C / D`).
+- [x] **F3** Rééquilibrer les données : 48 questions au total (12 `a`, 12 `b`, 12 `c`, 12 `d` — 25 % chacun).
+- [x] **F3** Ajouter un test qui échoue si une lettre dépasse 35 % (ou < 15 %) des bonnes réponses dans les données, et un test du mélange (graine fixe) → `src/test/quizIntegrity.test.ts`.
+- [x] **F4** Auditer les deux PDF locaux (`XRoad7_Administrator_Handbook_XCPng_XenOrchestra.pdf` et `Schemas XRoad.pdf`) et la documentation officielle NIIS (`docs.x-road.global`) → `docs/FACT_CHECK.md`.
+- [x] **F4** Corriger toute affirmation non confirmée (`configuration_client.log`, `proxy.log` pour ACL/messagelog, port `4001` = enregistrement cert AUTH, version `7.x (sim)`).
+- [x] Ajouter un champ optionnel `source` (référence documentaire) dans le schéma Zod du quiz et des fiches.
 
 **Critères d'acceptation**
 - Répartition des bonnes réponses : chaque lettre entre 15 % et 35 % sur le jeu de données.

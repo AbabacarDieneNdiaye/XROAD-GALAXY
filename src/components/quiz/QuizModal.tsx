@@ -215,7 +215,8 @@ export function QuizModal() {
             </h3>
 
             <div className="space-y-2.5">
-              {currentQuestion.options.map((opt) => {
+              {currentQuestion.options.map((opt, idx) => {
+                const displayLetter = String.fromCharCode(65 + idx);
                 const isSelected = currentAnswer?.selectedOptionId === opt.id;
                 const isCorrectOpt = currentQuestion.correctOptionId === opt.id;
                 const showFeedback = Boolean(currentAnswer) && quizMode === 'practice';
@@ -243,7 +244,7 @@ export function QuizModal() {
                     className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${classes}`}
                   >
                     <span className="font-mono text-xs uppercase px-1.5 py-0.5 rounded bg-space-black/60 border border-space-border/80 shrink-0 mt-0.5">
-                      {opt.id}
+                      {displayLetter}
                     </span>
                     <span className="text-sm leading-relaxed">{opt.text[language]}</span>
                   </button>

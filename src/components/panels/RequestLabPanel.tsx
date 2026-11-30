@@ -59,16 +59,11 @@ export function RequestLabPanel() {
     >
       {/* Header */}
       <div className="p-4 border-b border-space-border/80">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-xroad-cyan" />
-            <h2 className="font-display font-bold text-base text-white">
-              {t('requestLab.title')}
-            </h2>
-          </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-xroad-blue/20 text-xroad-cyan border border-xroad-cyan/30">
-            V2 · S6
-          </span>
+        <div className="flex items-center gap-2">
+          <Terminal className="w-5 h-5 text-xroad-cyan" />
+          <h2 className="font-display font-bold text-base text-white">
+            {t('requestLab.title')}
+          </h2>
         </div>
         <p className="text-xs text-slate-400 mt-1">{t('requestLab.subtitle')}</p>
       </div>

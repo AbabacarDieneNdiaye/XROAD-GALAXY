@@ -26,7 +26,7 @@ interface QuizState {
   lastScorePercent: number | null;
 
   // Actions
-  startQuiz: (mode: QuizMode, category: QuizCategory | 'all') => void;
+  startQuiz: (mode: QuizMode, category: QuizCategory | 'all', rng?: () => number) => void;
   submitAnswer: (questionId: string, optionId: string) => void;
   nextQuestion: () => void;
   finishQuiz: () => void;
@@ -34,13 +34,35 @@ interface QuizState {
   tickTimer: () => void;
 }
 
-function shuffleArray<T>(items: T[]): T[] {
+export function shuffleWithRng<T>(items: T[], rng: () => number = Math.random): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+export function prepareQuizSession(
+  questions: QuizQuestion[],
+  quizMode: QuizMode,
+  categoryFilter: QuizCategory | 'all',
+  rng: () => number = Math.random
+): QuizQuestion[] {
+  const pool =
+    categoryFilter === 'all'
+      ? questions
+      : questions.filter((q) => q.category === categoryFilter);
+  const shuffledQuestions = shuffleWithRng(pool, rng);
+  const limit =
+    quizMode === 'exam'
+      ? Math.min(12, shuffledQuestions.length)
+      : Math.min(10, shuffledQuestions.length);
+
+  return shuffledQuestions.slice(0, limit).map((q) => ({
+    ...q,
+    options: shuffleWithRng(q.options, rng),
+  }));
 }
 
 export const useQuizStore = create<QuizState>()(
@@ -58,19 +80,19 @@ export const useQuizStore = create<QuizState>()(
       totalAttempts: 0,
       lastScorePercent: null,
 
-      startQuiz: (quizMode, categoryFilter) => {
-        const pool =
-          categoryFilter === 'all'
-            ? QUIZ_QUESTIONS
-            : QUIZ_QUESTIONS.filter((q) => q.category === categoryFilter);
-        const shuffled = shuffleArray(pool);
-        const limit = quizMode === 'exam' ? Math.min(12, shuffled.length) : Math.min(10, shuffled.length);
+      startQuiz: (quizMode, categoryFilter, rng = Math.random) => {
+        const sessionQuestions = prepareQuizSession(
+          QUIZ_QUESTIONS,
+          quizMode,
+          categoryFilter,
+          rng
+        );
 
         set({
           status: 'active',
           quizMode,
           categoryFilter,
-          sessionQuestions: shuffled.slice(0, limit),
+          sessionQuestions,
           currentIndex: 0,
           answers: {},
           timeRemainingSec: 600,

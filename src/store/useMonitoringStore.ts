@@ -41,7 +41,7 @@ const INITIAL_SERVERS: ServerHealthMetric[] = [
   {
     nodeId: 'client-ss',
     hostname: 'ss-client-01.gov.galaxy',
-    xroadVersion: '7.5.1',
+    xroadVersion: '7.x (sim)',
     cpuPercent: 28,
     memoryPercent: 46,
     messageLogDiskPercent: 34,
@@ -50,7 +50,7 @@ const INITIAL_SERVERS: ServerHealthMetric[] = [
   {
     nodeId: 'provider-ss',
     hostname: 'ss-provider-01.registry.galaxy',
-    xroadVersion: '7.5.1',
+    xroadVersion: '7.x (sim)',
     cpuPercent: 36,
     memoryPercent: 52,
     messageLogDiskPercent: 41,
@@ -59,7 +59,7 @@ const INITIAL_SERVERS: ServerHealthMetric[] = [
   {
     nodeId: 'central-server',
     hostname: 'cs-01.ee-galaxy.xroad',
-    xroadVersion: '7.5.1',
+    xroadVersion: '7.x (sim)',
     cpuPercent: 14,
     memoryPercent: 38,
     messageLogDiskPercent: 22,

@@ -61,6 +61,7 @@ export const xroadNodeSchema = z.object({
   accentColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   parentId: z.string().optional(),
   officialDocUrl: z.string().url().optional(),
+  source: z.string().min(1).optional(),
 });
 
 export const xroadConnectionSchema = z.object({
@@ -136,6 +137,7 @@ export const quizQuestionSchema = z.object({
   correctOptionId: z.string().min(1),
   explanation: localizedTextSchema,
   relatedNodeId: z.string().min(1),
+  source: z.string().min(1).optional(),
 });
 
 export const callerSubsystemSchema = z.object({

@@ -171,8 +171,14 @@ export const useBuilderStore = create<BuilderState>()(
 
       importTopologyJson: (raw) => {
         try {
+          if (raw.length > 100_000) {
+            return { ok: false, error: 'Topology JSON exceeds 100 KB safety limit' };
+          }
           const parsed = JSON.parse(raw);
           const validated = customTopologyExportSchema.parse(parsed);
+          if (validated.customNodes.length > 50 || validated.customConnections.length > 100) {
+            return { ok: false, error: 'Topology exceeds maximum node/connection limit' };
+          }
           set({
             federationEnabled: validated.federationEnabled,
             customNodes: validated.customNodes,

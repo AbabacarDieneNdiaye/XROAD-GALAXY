@@ -35,7 +35,7 @@ X-Road Galaxy transforms X-Road learning into an **immersive 3D experience** des
 | **V1** | **📚 Component Encyclopedia** | Bilingual (EN / FR) technical sheets: roles, X-Road identifiers (`INSTANCE/CLASS/MEMBER/SUBSYSTEM`), TCP ports (`5500`, `5577`, `4000`, `4001`), protocols, connected nodes, and certification key takeaways. |
 | **V1** | **🛡️ Security View & X.509 Inspector** | Isolate cryptographic layers (*mTLS Tunnel*, *PKI / OCSP / TSA*, *ACL & Identity*, *Global Config*) and inspect AUTH, SIGN, Root CA, TSA, and Internal TLS certificates. |
 | **V1** | **⚡ Message Flow Simulator** | Animated step-by-step **REST `/r1`**, **SOAP 4.0**, and **Global Configuration Sync** flows with Play/Pause, speed control (`0.5x`–`2x`), Follow Cam, and HTTP/XML header previews. |
-| **V1** | **🎓 Certification Quiz Mode** | 32 bilingual questions across Architecture, Security & PKI, Flows, and Administration — **Practice Mode** (instant explanation + jump to 3D node) & timed **Mock Exam** (persisted in `localStorage`). |
+| **V1** | **🎓 Certification Quiz Mode** | 48 balanced & sourced bilingual questions (shuffled options) across Architecture, Security & PKI, Flows, and Administration — **Practice Mode** (instant explanation + jump to 3D node) & timed **Mock Exam** (persisted in `localStorage`). |
 | **V2** | **🧪 Interactive Request Lab** | Build custom REST/SOAP calls, toggle live Provider Security Server **ACL rules**, inspect exact requests/responses (`200 OK` vs `403 AccessDenied`), and watch unauthorized calls blocked in 3D before reaching the backend. |
 | **V2** | **🚨 Failure & Troubleshooting Lab** | 5 real-world X-Road incidents (*Expired AUTH Cert*, *OCSP Revoked SIGN*, *Missing Provider ACL*, *Expired Global Config*, *Unreachable TSA*) with **Diagnostic Challenge** mode, simulated system logs, progressive hints, Alert Red 3D fault traces, and live remediation replay. |
 | **V3** | **🧱 Ecosystem Builder & Federation** | Add/remove custom Security Servers, Members & Subsystems directly in 3D, toggle cross-border **`FI-NORDIC` Federation**, and import/export Zod-validated JSON topologies. |
@@ -117,7 +117,7 @@ npm run dev
 ```bash
 npm run typecheck   # Strict TypeScript check (tsc --noEmit)
 npm run lint        # ESLint across src/
-npm test            # Vitest suite (26 tests: Zod schemas, stores & UI)
+npm test            # Vitest suite (30 tests: Zod schemas, anti-bias, stores & UI)
 npm run build       # Production build (tsc -b && vite build)
 npm run preview     # Preview production bundle locally
 ```
