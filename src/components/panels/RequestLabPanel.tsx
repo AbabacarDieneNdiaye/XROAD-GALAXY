@@ -201,6 +201,8 @@ export function RequestLabPanel() {
           <div className="space-y-3 pt-1">
             {/* Result Banner */}
             <div
+              role="status"
+              aria-live="polite"
               className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${
                 result.aclAllowed
                   ? 'bg-xroad-green/12 border-xroad-green/50'

@@ -214,7 +214,7 @@ export function EncyclopediaPanel() {
           <>
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-xroad-cyan mb-2">
-                Protocols
+                {t('encyclopedia.protocolsTitle')}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {node.protocols.map((proto) => (
@@ -230,7 +230,7 @@ export function EncyclopediaPanel() {
 
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-xroad-cyan mb-2">
-                Network Ports
+                {t('encyclopedia.portsTitle')}
               </h3>
               {node.ports.length === 0 ? (
                 <p className="text-xs text-slate-400 italic">{t('encyclopedia.noPorts')}</p>
@@ -243,7 +243,7 @@ export function EncyclopediaPanel() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-bold text-xroad-cyan">
-                          Port {p.port}
+                          {t('encyclopedia.portLabel')} {p.port}
                         </span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-xroad-blue/20 text-xroad-cyan">
                           {p.protocol}
@@ -281,15 +281,15 @@ export function EncyclopediaPanel() {
                   </p>
                   <div className="text-[11px] font-mono space-y-1 pt-2 border-t border-space-border/80 text-slate-300">
                     <div>
-                      <span className="text-slate-500">Algorithm: </span>
+                      <span className="text-slate-500">{t('encyclopedia.algorithmLabel')}: </span>
                       {cert.algorithm}
                     </div>
                     <div>
-                      <span className="text-slate-500">Validity: </span>
+                      <span className="text-slate-500">{t('encyclopedia.validityLabel')}: </span>
                       {cert.validFrom} → {cert.validTo}
                     </div>
                     <div>
-                      <span className="text-slate-500">OCSP: </span>
+                      <span className="text-slate-500">{t('encyclopedia.ocspLabel')}: </span>
                       <span className="text-xroad-green font-semibold">{cert.ocspStatus}</span>
                     </div>
                   </div>

@@ -158,9 +158,9 @@ export function BuilderPanel() {
                 onChange={(e) => setKind(e.target.value as BuilderNodeKind)}
                 className="w-full rounded-lg bg-space-black/80 border border-space-border px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-xroad-cyan"
               >
-                <option value="security-server">Security Server</option>
-                <option value="member">Member</option>
-                <option value="subsystem">Subsystem</option>
+                <option value="security-server">{t('builder.kindSecurityServer')}</option>
+                <option value="member">{t('builder.kindMember')}</option>
+                <option value="subsystem">{t('builder.kindSubsystem')}</option>
               </select>
             </div>
             <div>
@@ -186,7 +186,7 @@ export function BuilderPanel() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Regional Hospital SS"
+              placeholder={t('builder.nodeNamePlaceholder')}
               className="w-full rounded-lg bg-space-black/80 border border-space-border px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-xroad-cyan"
             />
           </div>

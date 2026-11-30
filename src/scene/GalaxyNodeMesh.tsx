@@ -24,6 +24,7 @@ export function GalaxyNodeMesh({
   const coreRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const haloRef = useRef<THREE.Mesh>(null);
+  const scaleTargetRef = useRef(new THREE.Vector3());
 
   const selectedNodeId = useGalaxyStore((s) => s.selectedNodeId);
   const hoveredNodeId = useGalaxyStore((s) => s.hoveredNodeId);
@@ -49,22 +50,27 @@ export function GalaxyNodeMesh({
       ringRef.current.rotation.z -= delta * 0.55;
       ringRef.current.rotation.x = Math.PI / 2.3 + Math.sin(t * 0.7) * 0.1;
     }
-    if (haloRef.current) {
+    if (haloRef.current && !performanceMode) {
       const pulse = 1 + Math.sin(t * 3) * (isHighlighted ? 0.14 : 0.05);
       haloRef.current.scale.setScalar(pulse);
     }
     if (groupRef.current) {
       const targetScale = node.scale * (isHighlighted ? 1.15 : isDimmed ? 0.88 : 1);
-      groupRef.current.scale.lerp(
-        new THREE.Vector3(targetScale, targetScale, targetScale),
-        Math.min(1, delta * 8)
-      );
+      scaleTargetRef.current.set(targetScale, targetScale, targetScale);
+      groupRef.current.scale.lerp(scaleTargetRef.current, Math.min(1, delta * 8));
     }
   });
 
   const opacity = isDimmed ? 0.28 : 1;
   const emissiveIntensity = isHighlighted ? 1.15 : isDimmed ? 0.18 : 0.55;
-  const showFullName = isSelected || isHovered || isActiveInFlow || node.type === 'central-server' || node.type === 'security-server';
+  const showFullName =
+    isSelected ||
+    isHovered ||
+    isActiveInFlow ||
+    isAlertNode ||
+    (!performanceMode &&
+      (node.type === 'central-server' || node.type === 'security-server'));
+  const showLabel = !performanceMode || isHighlighted || !isDimmed;
 
   return (
     <group ref={groupRef} position={node.position} scale={node.scale}>
@@ -159,35 +165,41 @@ export function GalaxyNodeMesh({
       )}
 
       {/* Node Label */}
-      <Html
-        position={[0, -0.95, 0]}
-        center
-        distanceFactor={15}
-        style={{ pointerEvents: 'none' }}
-      >
-        <div
-          className={`transition-all duration-200 select-none text-center ${
-            isDimmed ? 'opacity-30' : 'opacity-100'
-          }`}
+      {showLabel && (
+        <Html
+          position={[0, -0.95, 0]}
+          center
+          distanceFactor={15}
+          style={{ pointerEvents: 'none' }}
         >
           <div
-            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-display font-medium whitespace-nowrap ${
-              isSelected
-                ? 'bg-space-panel/95 border-xroad-cyan text-white shadow-glow-cyan'
-                : isActiveInFlow
-                  ? 'bg-space-panel/95 border-xroad-green text-xroad-green shadow-glow-green'
-                  : 'bg-space-black/80 border-slate-700/70 text-slate-200'
+            className={`transition-all duration-200 select-none text-center ${
+              isDimmed ? 'opacity-30' : 'opacity-100'
             }`}
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full shrink-0"
-              style={{ backgroundColor: node.color }}
-            />
-            <span className="font-mono text-[10px] text-xroad-cyan/90">{node.code}</span>
-            {showFullName && <span className="max-w-[140px] truncate">{node.name[language]}</span>}
+            <div
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-display font-medium whitespace-nowrap ${
+                isSelected
+                  ? 'bg-space-panel/95 border-xroad-cyan text-white shadow-glow-cyan'
+                  : isAlertNode
+                    ? 'bg-space-panel/95 border-xroad-red text-red-200 shadow-glow-red'
+                    : isActiveInFlow
+                      ? 'bg-space-panel/95 border-xroad-green text-xroad-green shadow-glow-green'
+                      : 'bg-space-black/80 border-slate-700/70 text-slate-200'
+              }`}
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ backgroundColor: activeColor }}
+              />
+              <span className="font-mono text-[10px] text-xroad-cyan/90">{node.code}</span>
+              {showFullName && (
+                <span className="max-w-[140px] truncate">{node.name[language]}</span>
+              )}
+            </div>
           </div>
-        </div>
-      </Html>
+        </Html>
+      )}
     </group>
   );
 }

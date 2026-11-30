@@ -70,7 +70,7 @@ export function MonitoringPanel() {
             }`}
           >
             {isLive ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            <span>{isLive ? 'LIVE' : 'PAUSED'}</span>
+            <span>{isLive ? t('monitoring.live') : t('monitoring.paused')}</span>
           </button>
         </div>
         <p className="text-xs text-slate-400">{t('monitoring.subtitle')}</p>

@@ -109,10 +109,10 @@ export function GovernancePanel() {
                     </div>
                     <div className="text-[11px] font-display font-medium truncate mt-0.5">
                       {wf.code === 'GOV-01'
-                        ? 'Onboarding'
+                        ? t('governance.wfOnboarding')
                         : wf.code === 'GOV-02'
-                          ? 'CA Rotation'
-                          : 'Federation'}
+                          ? t('governance.wfCaRotation')
+                          : t('governance.wfFederation')}
                     </div>
                   </button>
                 );

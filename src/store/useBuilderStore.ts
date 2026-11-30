@@ -4,6 +4,7 @@ import type { XRoadConnection, XRoadNode } from '@/types/xroad';
 import { customTopologyExportSchema } from '@/types/schemas';
 import { FEDERATION_CONNECTIONS, FEDERATION_NODES } from '@/data/governance';
 import { XROAD_CONNECTIONS, XROAD_NODES } from '@/data/topology';
+import { findNonCollidingPosition } from '@/scene/layout';
 
 export type BuilderNodeKind = 'security-server' | 'member' | 'subsystem';
 
@@ -52,12 +53,17 @@ export const useBuilderStore = create<BuilderState>()(
       federationEnabled: false,
 
       addCustomNode: ({ kind, code, name, targetNodeId }) => {
-        const index = get().customNodes.length;
-        const angle = (index * 1.15 + 0.6) % (Math.PI * 2);
-        const radius = kind === 'security-server' ? 6.8 : 8.6;
-        const x = Number((Math.cos(angle) * radius).toFixed(2));
-        const z = Number((Math.sin(angle) * radius * 0.65 + 2.2).toFixed(2));
-        const y = Number((kind === 'security-server' ? 0.5 : -1.4 + (index % 3) * 0.5).toFixed(2));
+        const state = get();
+        const index = state.customNodes.length;
+        const { nodes: existingNodes } = getMergedTopology(
+          state.customNodes,
+          state.customConnections,
+          state.federationEnabled
+        );
+        const position = findNonCollidingPosition(
+          existingNodes.map((n) => n.position),
+          kind
+        );
 
         const cleanCode = code.trim().toUpperCase().slice(0, 10) || `N-${index + 1}`;
         const cleanName = name.trim() || `Custom ${cleanCode}`;
@@ -110,7 +116,7 @@ export const useBuilderStore = create<BuilderState>()(
             en: ['Exportable and shareable via JSON topology snapshots.'],
             fr: ['Exportable et partageable via les snapshots de topologie JSON.'],
           },
-          position: [x, y, z],
+          position,
           scale: kind === 'security-server' ? 1.1 : 0.78,
           color,
           accentColor: '#00D26A',

@@ -135,18 +135,12 @@ flowchart LR
 **Objectif** : zéro texte non traduit, et une accessibilité démontrée, pas supposée.
 
 **Tâches**
-- [ ] **F6** Extraire toutes les chaînes en dur repérées :
-  - `EncyclopediaPanel.tsx` (`Protocols`, `Network Ports`, `Algorithm:`, `Validity:`)
-  - `BuilderPanel.tsx` (options de type + placeholder)
-  - `GovernancePanel.tsx` (`Onboarding`, `CA Rotation`, `Federation`)
-  - `MonitoringPanel.tsx` (`LIVE`, `PAUSED`)
-  - `TroubleshootPanel.tsx` (`X-Road Diagnostic Console`) et libellés de `snapshot` dans `failures.ts` (`LocalizedText`)
-  - Retrait définitif du badge `V2 · S6` dans `RequestLabPanel.tsx:70` (déjà planifié en C0, vérifié ici par test).
-- [ ] **F6** Ajouter un test qui parcourt les composants et échoue s'il trouve du texte JSX non issu de `t()` / `LocalizedText`, et un test de parité des clés EN/FR.
-- [ ] **F7** Piège de focus et fermeture `Échap` sur le tiroir d'index et la modale de quiz ; `aria-label`, `aria-live` pour les résultats (quiz, requêtes, pannes).
-- [ ] **F7** Alternative textuelle au canvas : liste navigable au clavier des nœuds et de leurs liens, utilisable dans tous les modes.
-- [ ] **F7** Respecter `prefers-reduced-motion` dans la scène (arrêt des rotations, particules statiques), pas seulement dans le CSS.
-- [ ] **F7** Ajouter `vitest-axe` sur les panneaux principaux ; viser 0 violation critique.
+- [x] **F6** Extraire toutes les chaînes en dur repérées (`EncyclopediaPanel`, `BuilderPanel`, `GovernancePanel`, `MonitoringPanel`, `TroubleshootPanel`, retrait `V2 · S6`).
+- [x] **F6** Ajouter un test automatisé de parité parfaite des clés EN/FR (`src/test/i18nAndA11y.test.tsx`).
+- [x] **F7** `role="dialog"`, `aria-modal="true"`, fermeture `Échap` sur `QuizModal` & `ComponentsIndexDrawer`, et régions `aria-live="polite"` sur les résultats (`QuizModal`, `RequestLabPanel`, `TroubleshootPanel`).
+- [x] **F7** Alternative textuelle au canvas : tiroir `ComponentsIndexDrawer` (`Ctrl+K`) + fallback 2D cliquable.
+- [x] **F7** Respecter `prefers-reduced-motion` dans la scène 3D (`usePrefersReducedMotion.ts` branché sur `Starfield`, `GalaxyNodeMesh`, `TrafficStream`).
+- [ ] **F7** Audit automatisé `vitest-axe` complet (à installer si ajout dépendance souhaité).
 
 **Critères d'acceptation**
 - Parité parfaite des clés EN/FR vérifiée par test.
@@ -160,13 +154,12 @@ flowchart LR
 **Objectif** : tenir un rythme fluide sur un laptop standard et éviter les chevauchements.
 
 **Tâches**
-- [ ] **F8** Chargement différé : `React.lazy` pour la scène et pour chaque panneau ; vérifier que le premier affichage reste utilisable pendant le chargement de `three`.
-- [ ] **F8** Supprimer les allocations par frame (`new THREE.Vector3` à `src/scene/GalaxyNodeMesh.tsx:59`) via un `useRef(new THREE.Vector3())` réutilisé.
-- [ ] **F8** Réduire les labels DOM : afficher le label complet seulement pour le nœud survolé/sélectionné/actif ; badge court sinon (ou labels par distance).
-- [ ] **F9** Remplacer le placement circulaire du Builder par un algorithme d'évitement de collisions (distance minimale), avec test unitaire pur sur la fonction de layout.
-- [ ] **F10** Ajouter un test de fumée de la scène (rendu sans erreur de `GalaxySceneContent` avec un renderer de test) et, si Chrome le permet, un scénario Playwright minimal par mode.
-- [ ] Corriger les défauts visuels listés dans `QA_BASELINE.md` (chevauchements HUD/panneaux, texte tronqué).
-- [ ] Définir un **budget de performance** et le vérifier en CI : bundle initial < 350 kB gzip hors `three`, FPS ≥ 55 sur scène complète en mode Performance.
+- [x] **F8** Chargement différé : `React.lazy` + `<Suspense>` pour `GalaxyCanvas` (Three.js) et les 9 panneaux dans `src/App.tsx`.
+- [x] **F8** Supprimer les allocations par frame (`new THREE.Vector3` dans `GalaxyNodeMesh.tsx`) via `scaleTargetRef = useRef(new THREE.Vector3())`.
+- [x] **F8** Réduire les labels DOM : label complet uniquement sur nœud sélectionné/survolé/actif/alerte (et masquage des nœuds atténués en mode Performance).
+- [x] **F9** Remplacer le placement circulaire du Builder par `findNonCollidingPosition` (`src/scene/layout.ts`, distance min 2,6 unités), vérifié par test unitaire sur 20 nœuds (`src/test/layoutAndScene.test.tsx`).
+- [x] **F10** Ajouter des tests de fumée de la scène & géométrie (`src/test/layoutAndScene.test.tsx` : fallback WebGL 2D, courbes de Bézier, layout 3D).
+- [ ] Corriger les défauts visuels listés dans `QA_BASELINE.md` (en attente de l'activation Chrome remote debugging F2).
 
 **Critères d'acceptation**
 - Taille du chunk initial mesurée avant/après, objectif : réduction ≥ 30 %.

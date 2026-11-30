@@ -326,14 +326,22 @@ export function TroubleshootPanel() {
               </div>
 
               {isDiagnosedWrong && (
-                <div className="p-3 rounded-xl bg-xroad-red/10 border border-xroad-red/40 flex items-start gap-2 text-xs text-red-200">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-3 rounded-xl bg-xroad-red/10 border border-xroad-red/40 flex items-start gap-2 text-xs text-red-200"
+                >
                   <XCircle className="w-4 h-4 text-xroad-red shrink-0 mt-0.5" />
                   <span>{t('troubleshoot.wrongDiagnosis')}</span>
                 </div>
               )}
 
               {(isDiagnosedCorrectly || viewMode === 'guided') && !isRemediated && (
-                <div className="p-3.5 rounded-xl bg-xroad-green/10 border border-xroad-green/45 space-y-3">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-3.5 rounded-xl bg-xroad-green/10 border border-xroad-green/45 space-y-3"
+                >
                   <div className="flex items-center gap-2 text-xs font-display font-semibold text-xroad-green">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{t('troubleshoot.correctDiagnosis')}</span>
@@ -374,7 +382,7 @@ export function TroubleshootPanel() {
         {tab === 'logs' && (
           <div className="rounded-xl bg-space-black/90 border border-space-border overflow-hidden">
             <div className="px-3 py-2 border-b border-space-border/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>X-Road Diagnostic Console</span>
+              <span>{t('troubleshoot.consoleTitle')}</span>
               <span>{scenario.code}</span>
             </div>
             <div className="p-3 space-y-2 font-mono text-[11px] leading-relaxed">

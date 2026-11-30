@@ -32,7 +32,7 @@ X-Road Galaxy transforms X-Road learning into an **immersive 3D experience** des
 | Release | Module | Highlights |
 | :--- | :--- | :--- |
 | **V1** | **🔭 3D Architecture Explorer** | Navigable 3D galaxy with Central Server, Configuration Proxy, Trust Services (CA, OCSP, TSA), Client & Provider Security Servers, Members, Subsystems, and Information Systems. Smooth camera presets + `Ctrl+K` quick index. |
-| **V1** | **📚 Component Encyclopedia** | Bilingual (EN / FR) technical sheets: roles, X-Road identifiers (`INSTANCE/CLASS/MEMBER/SUBSYSTEM`), TCP ports (`5500`, `5577`, `4000`, `4001`), protocols, connected nodes, and certification key takeaways. |
+| **V1** | **📚 Component Encyclopedia & X-Ray** | Bilingual (EN / FR) technical sheets + on-demand **Security Server X-Ray** (`xroad-proxy`, `xroad-signer`, `xroad-confclient`, `postgresql`, addons, **ACME RFC 8555**, **SSCD/HSM**, interfaces A–F). |
 | **V1** | **🛡️ Security View & X.509 Inspector** | Isolate cryptographic layers (*mTLS Tunnel*, *PKI / OCSP / TSA*, *ACL & Identity*, *Global Config*) and inspect AUTH, SIGN, Root CA, TSA, and Internal TLS certificates. |
 | **V1** | **⚡ Message Flow Simulator** | Animated step-by-step **REST `/r1`**, **SOAP 4.0**, and **Global Configuration Sync** flows with Play/Pause, speed control (`0.5x`–`2x`), Follow Cam, and HTTP/XML header previews. |
 | **V1** | **🎓 Certification Quiz Mode** | 48 balanced & sourced bilingual questions (shuffled options) across Architecture, Security & PKI, Flows, and Administration — **Practice Mode** (instant explanation + jump to 3D node) & timed **Mock Exam** (persisted in `localStorage`). |
@@ -117,7 +117,7 @@ npm run dev
 ```bash
 npm run typecheck   # Strict TypeScript check (tsc --noEmit)
 npm run lint        # ESLint across src/
-npm test            # Vitest suite (32 tests: Zod schemas, anti-bias, X-Ray, stores & UI)
+npm test            # Vitest suite (38 tests: Zod, anti-bias, X-Ray, i18n, layout & UI)
 npm run build       # Production build (tsc -b && vite build)
 npm run preview     # Preview production bundle locally
 ```

@@ -18,6 +18,7 @@ import { RequestPacket } from './RequestPacket';
 import { TroubleshootPacket } from './TroubleshootPacket';
 import { TrafficStream } from './TrafficStream';
 import { CameraRig } from './CameraRig';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 function isWebGLAvailable(): boolean {
   try {
@@ -114,6 +115,8 @@ function GalaxySceneContent() {
   const activeScenarioId = useGalaxyStore((s) => s.activeScenarioId);
   const flowStepIndex = useGalaxyStore((s) => s.flowStepIndex);
   const performanceMode = useGalaxyStore((s) => s.performanceMode);
+  const reducedMotion = usePrefersReducedMotion();
+  const effectivePerformance = performanceMode || reducedMotion;
   const requestResult = useRequestLabStore((s) => s.result);
   const requestHopIndex = useRequestLabStore((s) => s.activeHopIndex);
   const activeIncidentId = useTroubleshootStore((s) => s.activeIncidentId);
@@ -187,7 +190,7 @@ function GalaxySceneContent() {
       <pointLight position={[-10, -4, 8]} intensity={1.4} color="#0066FF" distance={40} />
       <pointLight position={[10, 4, -6]} intensity={1.6} color="#6A3CFF" distance={40} />
 
-      <Starfield performanceMode={performanceMode} />
+      <Starfield performanceMode={effectivePerformance} />
       <ConnectionArcs />
 
       {nodes.map((node) => {
@@ -230,7 +233,7 @@ function GalaxySceneContent() {
             isActiveInFlow={isActiveInFlow}
             isAlertNode={isAlertNode}
             isDimmed={isDimmed}
-            performanceMode={performanceMode}
+            performanceMode={effectivePerformance}
           />
         );
       })}
@@ -246,6 +249,8 @@ function GalaxySceneContent() {
 
 export function GalaxyCanvas() {
   const performanceMode = useGalaxyStore((s) => s.performanceMode);
+  const reducedMotion = usePrefersReducedMotion();
+  const effectivePerformance = performanceMode || reducedMotion;
   const webglOk = useMemo(() => isWebGLAvailable(), []);
 
   if (!webglOk) {
@@ -257,8 +262,8 @@ export function GalaxyCanvas() {
       <div className="w-full h-full">
         <Canvas
           camera={{ position: [0, 5.2, 15.8], fov: 46, near: 0.1, far: 120 }}
-          dpr={performanceMode ? [1, 1] : [1, 1.75]}
-          gl={{ antialias: !performanceMode, powerPreference: 'high-performance' }}
+          dpr={effectivePerformance ? [1, 1] : [1, 1.75]}
+          gl={{ antialias: !effectivePerformance, powerPreference: 'high-performance' }}
         >
           <GalaxySceneContent />
         </Canvas>

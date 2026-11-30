@@ -95,7 +95,7 @@ describe('X-Road Galaxy UI components', () => {
     u1();
 
     const { unmount: u2 } = render(<MonitoringPanel />);
-    expect(screen.getByText(/LIVE/)).toBeInTheDocument();
+    expect(screen.getByText(/LIVE|DIRECT/)).toBeInTheDocument();
     u2();
 
     render(<GovernancePanel />);

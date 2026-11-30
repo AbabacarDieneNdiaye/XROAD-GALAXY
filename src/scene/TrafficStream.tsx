@@ -5,10 +5,12 @@ import { useGalaxyStore } from '@/store/useGalaxyStore';
 import { getMergedTopology, useBuilderStore } from '@/store/useBuilderStore';
 import { useMonitoringStore } from '@/store/useMonitoringStore';
 import { buildConnectionCurve } from './curves';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 export function TrafficStream() {
   const mode = useGalaxyStore((s) => s.mode);
   const performanceMode = useGalaxyStore((s) => s.performanceMode);
+  const reducedMotion = usePrefersReducedMotion();
   const customNodes = useBuilderStore((s) => s.customNodes);
   const customConnections = useBuilderStore((s) => s.customConnections);
   const federationEnabled = useBuilderStore((s) => s.federationEnabled);
@@ -61,7 +63,14 @@ export function TrafficStream() {
   useFrame((state) => {
     if (mode !== 'monitoring' || !meshRef.current || curves.length === 0) return;
 
-    const speed = !isLive ? 0 : trafficProfile === 'spike' ? 0.55 : trafficProfile === 'low' ? 0.16 : 0.32;
+    const speed =
+      !isLive || reducedMotion
+        ? 0
+        : trafficProfile === 'spike'
+          ? 0.55
+          : trafficProfile === 'low'
+            ? 0.16
+            : 0.32;
     const elapsed = state.clock.elapsedTime * speed;
 
     let idx = 0;

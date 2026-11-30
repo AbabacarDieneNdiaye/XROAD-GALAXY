@@ -61,11 +61,26 @@ export function QuizModal() {
     return () => window.clearInterval(id);
   }, [status, quizMode, tickTimer]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMode('explore');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setMode]);
+
   const currentQuestion = sessionQuestions[currentIndex];
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
 
   return (
-    <div className="fixed inset-0 z-30 flex items-center justify-center p-4 pt-20 bg-space-black/75 backdrop-blur-md">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quiz-modal-title"
+      className="fixed inset-0 z-30 flex items-center justify-center p-4 pt-20 bg-space-black/75 backdrop-blur-md"
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -79,7 +94,9 @@ export function QuizModal() {
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-bold text-base text-white">{t('quiz.title')}</h2>
+              <h2 id="quiz-modal-title" className="font-display font-bold text-base text-white">
+                {t('quiz.title')}
+              </h2>
               <p className="text-xs text-slate-400">{t('quiz.subtitle')}</p>
             </div>
           </div>
@@ -255,6 +272,8 @@ export function QuizModal() {
             {/* Practice explanation & jump to 3D */}
             {currentAnswer && quizMode === 'practice' && (
               <div
+                role="status"
+                aria-live="polite"
                 className={`p-4 rounded-xl border space-y-2.5 ${
                   currentAnswer.isCorrect
                     ? 'bg-xroad-green/10 border-xroad-green/45'
