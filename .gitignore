@@ -8,3 +8,11 @@ coverage
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+
+# Local NIIS reference documents (not tracked for license hygiene)
+Schemas XRoad.pdf
+XRoad7_Administrator_Handbook_XCPng_XenOrchestra.pdf
+X-Road_Protocols.png
+arc-ss_security_server_component_diagram.png
+arc-ss_security_server_process_diagram.png
+x-road-security-server-architecture-diagram.png

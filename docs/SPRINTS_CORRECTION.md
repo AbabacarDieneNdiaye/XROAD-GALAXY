@@ -73,7 +73,7 @@ flowchart LR
 - [ ] **F2** Activer Chrome `chrome://inspect/#remote-debugging`, lancer une QA visuelle complète des 9 modes (FR puis EN, 1920 px et ~1100 px) ; consigner chaque défaut dans `docs/QA_BASELINE.md` avec capture.
 - [x] **F10** Lancer `npm audit` (avec réseau), classer chaque alerte dev/prod, corriger ou documenter → `docs/SECURITY_AUDIT.md` + plafond 100 Ko sur l'import JSON du Builder.
 - [x] **F11** Cocher `DECOUPAGE_SPRINTS.md`, retirer le badge `V2 · S6`, corriger le badge CI du README.
-- [ ] **F12** Vérifier la licence des 6 documents NIIS ; les ranger dans `docs/reference/` avec attribution, ou les exclure via `.gitignore`.
+- [x] **F12** Exclure les 6 documents NIIS locaux via `.gitignore` pour préserver l'hygiène de licence du dépôt MIT.
 - [ ] Mesurer la baseline : taille des bundles, FPS (scène complète), nombre de nœuds DOM — notée dans `docs/QA_BASELINE.md`.
 
 **Critères d'acceptation**
